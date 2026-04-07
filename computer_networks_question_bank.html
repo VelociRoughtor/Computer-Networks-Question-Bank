@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — Question Bank · CSE 3151/3251</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Theme Variables ─────────────────────────────────────── */
+:root {
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+
+  /* Chapter palette */
+  --c1-bg: rgba(139,92,246,0.12); --c1-text: #a78bfa; --c1-border: rgba(139,92,246,0.3);
+  --c2-bg: rgba(20,184,166,0.12); --c2-text: #2dd4bf; --c2-border: rgba(20,184,166,0.3);
+  --c3-bg: rgba(59,130,246,0.12); --c3-text: #60a5fa; --c3-border: rgba(59,130,246,0.3);
+  --c4-bg: rgba(249,115,22,0.12); --c4-text: #fb923c; --c4-border: rgba(249,115,22,0.3);
+  --c5-bg: rgba(245,158,11,0.12); --c5-text: #fbbf24; --c5-border: rgba(245,158,11,0.3);
+  --c6-bg: rgba(34,197,94,0.12);  --c6-text: #4ade80; --c6-border: rgba(34,197,94,0.3);
+  --c7-bg: rgba(236,72,153,0.12); --c7-text: #f472b6; --c7-border: rgba(236,72,153,0.3);
+  --c8-bg: rgba(148,163,184,0.1); --c8-text: #94a3b8; --c8-border: rgba(148,163,184,0.25);
+  --c9-bg: rgba(239,68,68,0.12);  --c9-text: #f87171; --c9-border: rgba(239,68,68,0.3);
+}
+
+[data-theme="dark"] {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --surface2:   #1c2330;
+  --border:     #2a3441;
+  --border2:    #334155;
+  --text:       #e6edf3;
+  --text2:      #8b949e;
+  --text3:      #6e7681;
+  --accent:     #3b82f6;
+  --accent2:    #60a5fa;
+  --accent-dim: rgba(59,130,246,0.12);
+  --amber:      #f59e0b;
+  --amber-dim:  rgba(245,158,11,0.10);
+  --header-bg:  rgba(13,17,23,0.92);
+  --shadow:     0 1px 3px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.25);
+  --shadow-lg:  0 4px 24px rgba(0,0,0,0.5);
+  --progress-bg: linear-gradient(90deg, #3b82f6, #818cf8);
+  --title-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+}
+
+[data-theme="light"] {
+  --bg:         #f0f4f8;
+  --surface:    #ffffff;
+  --surface2:   #f8fafc;
+  --border:     #dde3ea;
+  --border2:    #c4cdd8;
+  --text:       #1e2a38;
+  --text2:      #4a5568;
+  --text3:      #8896a7;
+  --accent:     #2563eb;
+  --accent2:    #3b82f6;
+  --accent-dim: rgba(37,99,235,0.08);
+  --amber:      #d97706;
+  --amber-dim:  rgba(217,119,6,0.10);
+  --header-bg:  rgba(240,244,248,0.95);
+  --shadow:     0 1px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg:  0 4px 24px rgba(0,0,0,0.12);
+  --progress-bg: linear-gradient(90deg, #2563eb, #7c3aed);
+  --title-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+
+  --c1-bg: rgba(139,92,246,0.08); --c1-text: #7c3aed; --c1-border: rgba(139,92,246,0.2);
+  --c2-bg: rgba(20,184,166,0.08); --c2-text: #0d9488; --c2-border: rgba(20,184,166,0.2);
+  --c3-bg: rgba(59,130,246,0.08); --c3-text: #2563eb; --c3-border: rgba(59,130,246,0.2);
+  --c4-bg: rgba(249,115,22,0.08); --c4-text: #ea580c; --c4-border: rgba(249,115,22,0.2);
+  --c5-bg: rgba(245,158,11,0.08); --c5-text: #b45309; --c5-border: rgba(245,158,11,0.2);
+  --c6-bg: rgba(34,197,94,0.08);  --c6-text: #16a34a; --c6-border: rgba(34,197,94,0.2);
+  --c7-bg: rgba(236,72,153,0.08); --c7-text: #be185d; --c7-border: rgba(236,72,153,0.2);
+  --c8-bg: rgba(100,116,139,0.08);--c8-text: #475569; --c8-border: rgba(100,116,139,0.2);
+  --c9-bg: rgba(239,68,68,0.08);  --c9-text: #dc2626; --c9-border: rgba(239,68,68,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ─── Site Title Banner ───────────────────────────────────── */
+.site-title-banner {
+  text-align: center;
+  padding: 28px 20px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  display: inline-block;
+}
+
+.site-title-sub {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 5px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.page-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────── */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.sidebar-brand {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 3px;
+  font-family: var(--mono);
+}
+
+.sidebar-stats {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.s-stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px;
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.s-stat-n {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent2);
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.s-stat-l {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-section-title {
+  padding: 12px 18px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0 8px 16px;
+  overflow-y: auto;
+}
+
+.nav-chapter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition);
+  margin-bottom: 2px;
+}
+
+.nav-chapter:hover { background: var(--surface2); }
+.nav-chapter.active { background: var(--accent-dim); }
+
+.nav-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--mono);
+}
+
+.nav-name {
+  font-size: 13px;
+  color: var(--text2);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-chapter.active .nav-name { color: var(--text); }
+
+.nav-count {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+/* ─── Main Content ───────────────────────────────────────── */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 36px 9px 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.search-input::placeholder { color: var(--text3); }
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.search-clear {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition);
+}
+.search-clear:hover { color: var(--text); }
+.search-clear.show { display: flex; }
+
+.header-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.btn-ghost {
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text2);
+  font-size: 13px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+/* ─── Theme Toggle Button ─────────────────────────────────── */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+.icon-sun, .icon-moon { transition: opacity 0.2s; }
+[data-theme="dark"]  .icon-sun  { display: block; }
+[data-theme="dark"]  .icon-moon { display: none; }
+[data-theme="light"] .icon-sun  { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* ─── Year filter chips ──────────────────────────────────── */
+.year-strip {
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  transition: background var(--transition);
+}
+
+.year-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.chip {
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--font);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--border2);
+  color: var(--text);
+  background: var(--surface2);
+}
+
+.chip.active {
+  background: var(--accent-dim);
+  color: var(--accent2);
+  border-color: var(--accent);
+}
+
+/* ─── Progress bar ───────────────────────────────────────── */
+.progress-strip {
+  padding: 8px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background var(--transition);
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--progress-bg);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+/* ─── Content area ───────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 24px;
+  max-width: 920px;
+}
+
+/* ─── Chapter block ──────────────────────────────────────── */
+.chapter {
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.chapter:hover {
+  border-color: var(--border2);
+  box-shadow: var(--shadow);
+}
+
+.ch-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition);
+}
+
+.ch-header:hover { background: rgba(128,128,128,0.04); }
+
+.ch-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  border: 1px solid transparent;
+}
+
+.ch-info { flex: 1; min-width: 0; }
+
+.ch-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch-subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+  font-family: var(--mono);
+}
+
+.ch-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ch-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  transition: background var(--transition);
+}
+
+.ch-toggle-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+  flex-shrink: 0;
+}
+
+.ch-toggle-icon.open { transform: rotate(180deg); }
+
+/* ─── Question list ──────────────────────────────────────── */
+.q-list {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.q-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.q-item:hover {
+  border-color: var(--border2);
+  box-shadow: var(--shadow);
+}
+
+.q-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  min-width: 22px;
+  padding-top: 2px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.q-body { flex: 1; min-width: 0; }
+
+.q-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.q-text mark {
+  background: rgba(245,158,11,0.25);
+  color: var(--amber);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--text3);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  transition: all var(--transition);
+}
+
+.tag.highlight {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: rgba(245,158,11,0.3);
+}
+
+/* ─── Empty state ────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+
+.empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-title { font-size: 16px; font-weight: 600; color: var(--text2); margin-bottom: 6px; font-family: var(--font-display); }
+.empty-desc { font-size: 14px; }
+
+/* ─── Mobile toggle ──────────────────────────────────────── */
+.sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.sidebar-toggle:hover { background: var(--surface2); color: var(--text); }
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 9;
+  backdrop-filter: blur(3px);
+}
+
+/* ─── Chapter color themes ───────────────────────────────── */
+.c1 .ch-badge  { background: var(--c1-bg); color: var(--c1-text); border-color: var(--c1-border); }
+.c1 .ch-pill   { background: var(--c1-bg); color: var(--c1-text); border-color: var(--c1-border); }
+.c1 .nav-badge { background: var(--c1-bg); color: var(--c1-text); }
+
+.c2 .ch-badge  { background: var(--c2-bg); color: var(--c2-text); border-color: var(--c2-border); }
+.c2 .ch-pill   { background: var(--c2-bg); color: var(--c2-text); border-color: var(--c2-border); }
+.c2 .nav-badge { background: var(--c2-bg); color: var(--c2-text); }
+
+.c3 .ch-badge  { background: var(--c3-bg); color: var(--c3-text); border-color: var(--c3-border); }
+.c3 .ch-pill   { background: var(--c3-bg); color: var(--c3-text); border-color: var(--c3-border); }
+.c3 .nav-badge { background: var(--c3-bg); color: var(--c3-text); }
+
+.c4 .ch-badge  { background: var(--c4-bg); color: var(--c4-text); border-color: var(--c4-border); }
+.c4 .ch-pill   { background: var(--c4-bg); color: var(--c4-text); border-color: var(--c4-border); }
+.c4 .nav-badge { background: var(--c4-bg); color: var(--c4-text); }
+
+.c5 .ch-badge  { background: var(--c5-bg); color: var(--c5-text); border-color: var(--c5-border); }
+.c5 .ch-pill   { background: var(--c5-bg); color: var(--c5-text); border-color: var(--c5-border); }
+.c5 .nav-badge { background: var(--c5-bg); color: var(--c5-text); }
+
+.c6 .ch-badge  { background: var(--c6-bg); color: var(--c6-text); border-color: var(--c6-border); }
+.c6 .ch-pill   { background: var(--c6-bg); color: var(--c6-text); border-color: var(--c6-border); }
+.c6 .nav-badge { background: var(--c6-bg); color: var(--c6-text); }
+
+.c7 .ch-badge  { background: var(--c7-bg); color: var(--c7-text); border-color: var(--c7-border); }
+.c7 .ch-pill   { background: var(--c7-bg); color: var(--c7-text); border-color: var(--c7-border); }
+.c7 .nav-badge { background: var(--c7-bg); color: var(--c7-text); }
+
+.c8 .ch-badge  { background: var(--c8-bg); color: var(--c8-text); border-color: var(--c8-border); }
+.c8 .ch-pill   { background: var(--c8-bg); color: var(--c8-text); border-color: var(--c8-border); }
+.c8 .nav-badge { background: var(--c8-bg); color: var(--c8-text); }
+
+.c9 .ch-badge  { background: var(--c9-bg); color: var(--c9-text); border-color: var(--c9-border); }
+.c9 .ch-pill   { background: var(--c9-bg); color: var(--c9-text); border-color: var(--c9-border); }
+.c9 .nav-badge { background: var(--c9-bg); color: var(--c9-text); }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .page-shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    width: 270px;
+    top: 0;
+    height: 100vh;
+    z-index: 10;
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1), background var(--transition);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open { left: 0; }
+  .sidebar-overlay.show { display: block; }
+  .sidebar-toggle { display: flex; }
+
+  .content { padding: 16px; }
+  .header { padding: 10px 16px; }
+  .year-strip { padding: 9px 16px; }
+  .progress-strip { padding: 7px 16px; }
+
+  .site-title-banner { padding: 20px 16px 16px; }
+}
+
+@media (max-width: 640px) {
+  .site-title { font-size: clamp(17px, 5vw, 24px); }
+  .header { gap: 8px; flex-wrap: nowrap; }
+  .btn-ghost span { display: none; }
+  .btn-ghost { padding: 7px 10px; }
+  .content { padding: 12px; }
+  .q-item { gap: 8px; }
+  .header-actions { gap: 5px; }
+}
+
+@media (max-width: 400px) {
+  .btn-ghost.expand-all-btn { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Site Title Banner ──────────────────────────────── -->
+<div class="site-title-banner">
+  <div class="site-title">Computer Networks Question Bank</div>
+  <div class="site-title-sub">Rajshahi University · CSE 3151 / 3251 · Exam Questions</div>
+</div>
+
+<div class="page-shell">
+
+  <!-- ── Sidebar ─────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-label">Rajshahi University · CSE</div>
+      <div class="brand-title">Computer Networks</div>
+      <div class="brand-sub">3151 / 3251 · Exam Question Bank</div>
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="s-stat">
+        <div class="s-stat-n" id="sb-shown">237</div>
+        <div class="s-stat-l">Shown</div>
+      </div>
+      <div class="s-stat">
+        <div class="s-stat-n">237</div>
+        <div class="s-stat-l">Total</div>
+      </div>
+      <div class="s-stat">
+        <div class="s-stat-n">9</div>
+        <div class="s-stat-l">Chapters</div>
+      </div>
+      <div class="s-stat">
+        <div class="s-stat-n">15</div>
+        <div class="s-stat-l">Years</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">Chapters</div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <div class="main">
+
+    <div class="header">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search questions…" autocomplete="off" spellcheck="false">
+        <button class="search-clear" id="clearBtn" aria-label="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-ghost expand-all-btn" id="expandAll"><span>Expand All</span></button>
+        <button class="btn-ghost" id="collapseAll"><span>Collapse</span></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="icon-sun">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="icon-moon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Year filter strip -->
+    <div class="year-strip" id="yearStrip"></div>
+
+    <!-- Progress -->
+    <div class="progress-strip">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:100%"></div>
+      </div>
+      <div class="progress-text" id="progressText">237 / 237 questions</div>
+    </div>
+
+    <!-- Chapters content -->
+    <div class="content" id="content"></div>
+
+  </div>
+</div>
+
+<script>
+/* ─── Theme ───────────────────────────────────────────────── */
+const savedTheme = localStorage.getItem('cn-theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('cn-theme', next);
+});
+
+/* ─── Data ────────────────────────────────────────────────── */
+const CHAPTERS = [
+  {id:1, label:"Introduction",              short:"Intro",     cls:"c1", num:"01"},
+  {id:2, label:"The Physical Layer",        short:"Physical",  cls:"c2", num:"02"},
+  {id:3, label:"The Data Link Layer",       short:"Data Link", cls:"c3", num:"03"},
+  {id:4, label:"The Medium Access Sublayer",short:"MAC",       cls:"c4", num:"04"},
+  {id:5, label:"The Network Layer",         short:"Network",   cls:"c5", num:"05"},
+  {id:6, label:"The Transport Layer",       short:"Transport", cls:"c6", num:"06"},
+  {id:7, label:"The Presentation Layer",    short:"Pres.",     cls:"c7", num:"07"},
+  {id:8, label:"The Application Layer",     short:"App",       cls:"c8", num:"08"},
+  {id:9, label:"Network Security",          short:"Security",  cls:"c9", num:"09"}
+];
+
+const YEARS = ["2014","2015","2016","2017","2018","2019 Odd","2019 Even","2020 Odd","2020 Even","2021 Even","2021 Odd","2022 Even","2022 Irr","2023 Even","2023 Irr"];
+
+const QS = [
+  /* ── Chapter 1 ── */
+  {ch:1, q:"What do you mean by computer network and internet?", tags:["(2014, 1a)"]},
+  {ch:1, q:"How the term 'Computer Networks' is defined in literature?", tags:["(2018, 1a)","(2020, 1a)","(2021 Odd, 1a)","(2022 Irr, 1a)","(2023 Irr, 1a)"]},
+  {ch:1, q:"Define computer network and distributed system.", tags:["(2015, 1a)"]},
+  {ch:1, q:"Is Computer Network different from Distributed System? Explain how.", tags:["(2018, 1b)","(2019 Odd, 1b)","(2020 Odd, 1b)","(2019 Even, 1b)","(2020 Even, 1b)","(2021 Even, 1b)","(2023 Even, 1b)","(2023 Irr, 1b)"]},
+  {ch:1, q:"Can we classify computer networks by its/their scale? How?", tags:["(2018, 1c)","(2020 Odd, 1c)","(2020 Even, 1c)"]},
+  {ch:1, q:"Write the name of the layers suggested by the OSI reference model in appropriate order.", tags:["(2019 Odd, 2d)","(2019 Even, 1d)"]},
+  {ch:1, q:"What is Computer Network? How is it useful for home users?", tags:["(2019 Even, 1a)","(2021 Odd, 1a)","(2023 Even, 1a)","(2023 Irr, 1a)"]},
+  {ch:1, q:"What is Computer Network? How is it useful for business users?", tags:["(2021 Odd, 1a)"]},
+  {ch:1, q:"It is said that the primary goal of a computer network is resource sharing. Can you explain it?", tags:["(2019 Odd, 1b)","(2020 Odd, 1d)","(2022 Even, 1b)","(2023 Irr, 1c)"]},
+  {ch:1, q:"Can you distinguish between point-to-point and broadcast link?", tags:["(2019 Odd, 1c)","(2020 Even, 2a)","(2022 Irr, 1c)"]},
+  {ch:1, q:"What are the reasons for using layered protocols?", tags:["(2017, 1b)","(2019 Odd, 2a)","(2019 Even, 2a)"]},
+  {ch:1, q:"Briefly describe the OSI reference model.", tags:["(2014, 1b)"]},
+  {ch:1, q:"Compare between TCP/IP and OSI reference model.", tags:["(2014, 1c)","(2021 Even, 1b)"]},
+  {ch:1, q:"What are the differences between OSI and TCP/IP?", tags:["(2021 Even, 1b)"]},
+  {ch:1, q:"Draw a neat labeled diagram of the OSI reference model showing all layers and communication subnet boundary.", tags:["(2017, 1a)"]},
+  {ch:1, q:"What are the purposes of the OSI model?", tags:["(2021 Even, 1a)"]},
+  {ch:1, q:"What are the differences between Intranet and Extranet?", tags:["(2015, 2a)"]},
+  {ch:1, q:"Define protocol and protocol stack. What is known as Peer in network architecture?", tags:["(2021 Odd, 1d)","(2023 Even, 1c)"]},
+  {ch:1, q:"What are the primary, secondary, and tertiary goals of computer networks?", tags:["(2020 Even, 1d)"]},
+  {ch:1, q:"What are the common design issues for a layered design?", tags:["(2020 Even, 2b)","(2021 Odd, 2d)","(2022 Even, 1d)","(2022 Irr, 1d)","(2023 Irr, 1d)"]},
+  {ch:1, q:"What do you think about the reasons for the failure of the OSI reference model?", tags:["(2020 Odd, 2c)","(2021 Even, 2a)","(2022 Even, 2a)","(2022 Irr, 2a)"]},
+  {ch:1, q:"Have you heard the term ARPANET? What is it? Describe the ARPANET structure.", tags:["(2020 Odd, 2d)","(2021 Odd, 2a)","(2022 Irr, 2b)","(2023 Even, 2b)","(2023 Irr, 2a)"]},
+  {ch:1, q:"Distinguish between LAN and MAN.", tags:["(2021 Even, 1c)","(2021 Odd, 1c)"]},
+  {ch:1, q:"Elaborate: LAN, MAN, WAN and PAN.", tags:["(2023 Irr, 2d)"]},
+  {ch:1, q:"Can you clarify the mechanism of the client-server model in the context of a computer network?", tags:["(2021 Odd, 1b)","(2023 Irr, 1b)"]},
+  {ch:1, q:"What are the principal differences between connectionless and connection-oriented communication?", tags:["(2019 Even, 1c)"]},
+  {ch:1, q:"How does OSI differentiate from ISO?", tags:["(2019 Even, 1d)"]},
+  {ch:1, q:"Define Internet protocol and standard.", tags:["(2019 Even, 1a)"]},
+  {ch:1, q:"What are the key design issues that occur in computer network layers?", tags:["(2019 Even, 1b)"]},
+  {ch:1, q:"Distinguish between broadcasting and multicasting.", tags:["(2020 Odd, 2a)","(2021 Even, 2a)","(2022 Even, 2a)","(2023 Even, 2a)","(2023 Irr, 2b)"]},
+  {ch:1, q:"What is known as the primary concern of the Physical Layer? What are the responsibilities of the physical layer?", tags:["(2021 Odd, 2b)","(2021 Even, 1d)"]},
+  {ch:1, q:"What are the three concepts considered to be the center of the OSI model?", tags:["(2021 Odd, 2c)"]},
+  {ch:1, q:"What are the design issues applicable for a Physical layer design?", tags:["(2020 Odd, 2b)"]},
+
+  /* ── Chapter 2 ── */
+  {ch:2, q:"Discuss the technical characteristics of selecting a cable that you should consider.", tags:["(2016, 1c)"]},
+  {ch:2, q:"Differentiate the characteristics of UTP, STP and Coaxial cables.", tags:["(2016, 2c)"]},
+  {ch:2, q:"What are the advantages and disadvantages of fiber optic cables compared to copper cables?", tags:["(2022 Even, 2b)"]},
+  {ch:2, q:"Explain how fiber optic cables transmit data.", tags:["(2022 Even, 2c)"]},
+  {ch:2, q:"Explain the difference between single mode and multimode optic fiber. What are the advantages and disadvantages? Which technical parameters will you consider when purchasing an optic fiber connector?", tags:["(2015, 7a)"]},
+  {ch:2, q:"In the standard Ethernet, if maximum propagation time is 26.6 μs (or 25.6 μs), what is the maximum (minimum) size of the Ethernet frame?", tags:["(2015, 1b)","(2019 Even, 2c)"]},
+  {ch:2, q:"Explain how to increase transmission rate from 10 Mbps to 100 Mbps in Fast Ethernet.", tags:["(2015, 3b)"]},
+  {ch:2, q:"Explain broadcast, multicast, unicast and point-to-point transmission technology with examples.", tags:["(2016, 1a)"]},
+  {ch:2, q:"What are the basic responsibilities of physical, data link, network and transport layers?", tags:["(2016, 1b)"]},
+  {ch:2, q:"What is X.25 protocol? Explain the functionality of X.25.", tags:["(2017, 1c)","(2019 Odd, 2b)","(2019 Even, 2b)"]},
+  {ch:2, q:"Distinguish between Frame Relay and X.25 protocol.", tags:["(2017, 1d)","(2019 Odd, 2c)","(2019 Even, 2c)"]},
+  {ch:2, q:"Explain the advantages of ATM over Frame Relay and Frame Relay over X.25 protocol.", tags:["(2014, 2b)"]},
+  {ch:2, q:"Explain the advantages and disadvantages of ATM Permanent Virtual Circuit (PVC) over Switched Virtual Circuit (SVC).", tags:["(2014, 2a)","(2016, 2a)"]},
+  {ch:2, q:"Let us consider a virtual circuit having three switches. Explain how VCI and port numbers are updated during the request and acknowledge phases of virtual circuit setup.", tags:["(2016, 2b)"]},
+  {ch:2, q:"How does ATM accommodate video streaming in a fixed ATM cell? Explain with a header diagram of ATM.", tags:["(2014, 2c)"]},
+  {ch:2, q:"Define port address, logical address, and physical address.", tags:["(2015, 1c)"]},
+  {ch:2, q:"What do you know about GEO, MEO, and LEO satellites? Bangabandhu Satellite-1 (BS-1) falls in which category?", tags:["(2020 Odd, 4a)"]},
+  {ch:2, q:"Can you explain the mechanism of data transfer of 'Relaying in space' and 'Relaying on ground' for satellite communication?", tags:["(2018, 2c)","(2020 Odd, 4c)","(2020 Even, 2d)","(2021 Even, 2d)"]},
+  {ch:2, q:"Explain the differences between physical, logical, and port address.", tags:["(2020 Even, 4c)"]},
+  {ch:2, q:"What are the differences between physical, logical, and port address?", tags:["(2020 Even, 4c)"]},
+  {ch:2, q:"Explain the purpose of bridge and repeater.", tags:["(2020 Even, 4d)"]},
+  {ch:2, q:"Describe an architecture of an ATM network and various ATM layers.", tags:["(2019 Even, 3b)"]},
+  {ch:2, q:"Differentiate between packet switching and circuit switching.", tags:["(2019 Even, 3a)","(2020 Odd, 2d)","(2022 Even, 3a)","(2023 Even, 3a)"]},
+  {ch:2, q:"What are the advantages and disadvantages of asynchronous and synchronous transmission?", tags:["(2020 Odd, 3b)"]},
+
+  /* ── Chapter 3 ── */
+  {ch:3, q:"Explain the following framing methods: (i) Flag bytes with byte stuffing and (ii) Flag bits with bit stuffing.", tags:["(2015, 7b)","(2018, 2a)","(2019 Odd, 4a)","(2020 Even, 5b)","(2021 Even, 3b)","(2021 Odd, 8a)"]},
+  {ch:3, q:"In the context of the Data Link Layer, what is known as framing? Write down some popular methods of framing.", tags:["(2018, 2a)","(2019 Odd, 4a)","(2020 Even, 5a)","(2021 Even, 3a)","(2021 Odd, 3a)","(2022 Irr, 4c)","(2023 Even, 3a)","(2023 Irr, 3a)"]},
+  {ch:3, q:"Explain how Hamming Code can be used as an error correction mechanism.", tags:["(2018, 2b)","(2020 Odd, 4b)"]},
+  {ch:3, q:"Find out the Hamming code for the data 11000010.", tags:["(2014, 6b)"]},
+  {ch:3, q:"Find out the Hamming code for the data 11011110.", tags:["(2016, 5a)"]},
+  {ch:3, q:"Assume that sender is willing to send a 7-bit data 1011001. How can Hamming Code be used to check error and do correction at the receiving end?", tags:["(2019 Odd, 4b)"]},
+  {ch:3, q:"To guarantee correction of up to t errors, what is the minimum Hamming distance? Find the Hamming distance between: (i) 01000, 10111 (ii) 111001, 111000.", tags:["(2014, 6a)"]},
+  {ch:3, q:"Find out the CRC encoded codeword for the dataword 1001. You can choose any Generator polynomial G(x).", tags:["(2014, 6c)","(2017, 3b)"]},
+  {ch:3, q:"Find out the CRC encoded codeword for the dataword 1101. You can choose any Generator polynomial G(x).", tags:["(2017, 3b)"]},
+  {ch:3, q:"Assume that the sender and receiver agreed with CRC generator binary sequence 1011. Generate the data to be sent with CRC bits and show checking at the receiver end.", tags:["(2021 Odd, 5a)"]},
+  {ch:3, q:"How Checksum is generated? Explain with an example.", tags:["(2020 Even, 5c)","(2021 Even, 3c)"]},
+  {ch:3, q:"Briefly explain the difference between single-bit errors and burst errors.", tags:["(2017, 3c)"]},
+  {ch:3, q:"What is a burst error? Explain how you can handle a situation where a burst error corrupts 4 bits (given 4 codewords, each with capacity for a single error correction).", tags:["(2016, 5b)"]},
+  {ch:3, q:"Explain the advantages of two-dimensional parity-check code.", tags:["(2016, 5c)"]},
+  {ch:3, q:"Can you explain the two-dimensional parity check mechanism with a suitable example?", tags:["(2021 Odd, 5c)"]},
+  {ch:3, q:"Errors can be of three types — what are they?", tags:["(2021 Odd, 5b)"]},
+  {ch:3, q:"Describe hamming code technique with example for detecting and correcting single bit error.", tags:["(2017, 3a)"]},
+  {ch:3, q:"Describe the significance of error detection and error correction mechanisms in the data link layer.", tags:["(2019 Even, 4a)"]},
+  {ch:3, q:"Explain elementary data link layer protocols.", tags:["(2019 Even, 4b)"]},
+  {ch:3, q:"Compare various sliding window protocols of data link layer.", tags:["(2019 Even, 4c)"]},
+  {ch:3, q:"Explain the 'Simple Stop and Wait' protocol working principle. What problems are faced? How does the Stop and Wait ARQ protocol solve them?", tags:["(2020 Even, 6a)","(2020 Even, 6b)","(2021 Odd, 6a)","(2022 Irr, 6a)"]},
+  {ch:3, q:"Can you distinguish between Go Back N ARQ and Selective Reject ARQ?", tags:["(2021 Odd, 6b)","(2022 Irr, 6b)"]},
+  {ch:3, q:"Give us some idea about the HDLC transfer modes / frame structure.", tags:["(2020 Even, 6c)","(2021 Odd, 6c)","(2022 Irr, 6c)"]},
+  {ch:3, q:"Explain with an internal diagram the technical differences between a network hub and switch.", tags:["(2014, 3c)"]},
+  {ch:3, q:"What is loopback address and private address?", tags:["(2015, 7c)"]},
+  {ch:3, q:"What is VLAN? What are advantages and disadvantages of creating VLAN within a network?", tags:["(2020 Odd, 5b)"]},
+  {ch:3, q:"What is network-switching loop? How could it affect a network?", tags:["(2020 Odd, 5c)"]},
+  {ch:3, q:"What is meant by static channel allocation and dynamic channel allocation? What are the assumptions of dynamic channel allocation?", tags:["(2018, 3a)","(2018, 3b)","(2021 Even, 4a)","(2021 Even, 4b)"]},
+  {ch:3, q:"Distinguish between Layer-2 and Layer-3 switches.", tags:["(2020 Even, 7c)"]},
+  {ch:3, q:"Why do we use public and private addresses? How can you find out root bridge for a VLAN? How can you configure a NAT device?", tags:["(2021 Odd, 4a)","(2021 Odd, 4b)","(2021 Odd, 4c)","(2022 Irr, 4a)","(2022 Irr, 4c)","(2023 Irr, 4a)","(2023 Irr, 4b)"]},
+  {ch:3, q:"What are the differences between NAT and PAT?", tags:["(2021 Odd, 4d)"]},
+  {ch:3, q:"Explain the Bit-Map protocol working principle as a Collision-free protocol.", tags:["(2018, 3c)","(2021 Even, 4c)","(2023 Irr, 4c)"]},
+
+  /* ── Chapter 4 ── */
+  {ch:4, q:"What are the advantages of IEEE 802.11g standard over IEEE 802.11a?", tags:["(2014, 5a)"]},
+  {ch:4, q:"What are the advantages of slotted ALOHA?", tags:["(2014, 5b)"]},
+  {ch:4, q:"How throughput is improved in slotted ALOHA over pure ALOHA?", tags:["(2017, 2b)"]},
+  {ch:4, q:"Explain the working principle of the Pure Aloha protocol with its limitations. How has slotted Aloha minimized the shortcomings?", tags:["(2019 Odd, 3b)"]},
+  {ch:4, q:"Explain the difference between Pure ALOHA and Slotted ALOHA.", tags:["(2022 Even, 4a)"]},
+  {ch:4, q:"What is 'Collision'? What steps are taken when a collision is detected in Aloha protocol (pure and slotted)?", tags:["(2022 Irr, 3b)"]},
+  {ch:4, q:"What is vulnerable period? Explain how Ethernet's carrier sense multiple access with collision detection (CSMA/CD) works.", tags:["(2017, 2a)"]},
+  {ch:4, q:"Explain with a diagram how CSMA/CD works.", tags:["(2016, 6a)"]},
+  {ch:4, q:"Compare between CSMA/CA and CSMA/CD.", tags:["(2020 Odd, 3a)"]},
+  {ch:4, q:"What is meant by CSMA? What are the variants of this protocol? Describe the CSMA/CD flow diagram.", tags:["(2019 Even, 2d)","(2020 Even, 3b)","(2021 Odd, 3b)","(2022 Irr, 3a)","(2023 Irr, 3b)"]},
+  {ch:4, q:"Compare and contrast CSMA/CD and CSMA/CA protocols in terms of their operation and typical use cases.", tags:["(2022 Even, 4c)"]},
+  {ch:4, q:"What are the different types of cabling supported by Ethernet standard?", tags:["(2017, 2c)"]},
+  {ch:4, q:"Suppose a 100 Mbps CSMA/CD protocol in which the maximum one-way propagation delay between any two hosts is 100×10⁻⁶ sec. What will be the minimum size of a transmitted frame?", tags:["(2017, 2d)"]},
+  {ch:4, q:"What is Ethernet's exponential backoff? In what situations are contention-based MAC protocols suitable?", tags:["(2017, 2e)"]},
+  {ch:4, q:"How can a channel be allocated statically?", tags:["(2019 Odd, 3c)"]},
+  {ch:4, q:"What is 'channel allocation problem'? What are its schemes?", tags:["(2020 Even, 3a)"]},
+  {ch:4, q:"Elaborate MAC. What is the key role of MAC sublayer?", tags:["(2019 Odd, 3a)","(2021 Odd, 3d)","(2022 Irr, 3d)","(2023 Irr, 3c)"]},
+  {ch:4, q:"Explain the token ring as a collision-free protocol.", tags:["(2021 Odd, 3c)","(2022 Irr, 3c)"]},
+  {ch:4, q:"Explain the main function of a switch at the data link layer and how it differs from a hub.", tags:["(2022 Even, 4b)"]},
+  {ch:4, q:"What is meant by the term CSMA? Can you explain the working principle of the 1-Persistent CSMA protocol?", tags:["(2021 Odd, 3b)","(2023 Irr, 3b)"]},
+  {ch:4, q:"In the Advanced Mobile Phone System (AMPS), a geographic region is divided into cells — what do you know about these cells?", tags:["(2022 Even, 3b)"]},
+  {ch:4, q:"In the context of the 2G mobile phone system, explain: (i) SIM (ii) BTS (iii) HLR.", tags:["(2022 Even, 3c)"]},
+
+  /* ── Chapter 5 ── */
+  {ch:5, q:"Given the IP address 193.243.12.93 and a subnet mask of 255.255.255.128, what is the network address?", tags:["(2014, 3a)"]},
+  {ch:5, q:"Suppose the IP address of a host is 192.168.12.123 and subnet mask is 255.255.255.240. What are the network address, default gateway IP, broadcast IP, first host IP and last host IP?", tags:["(2015, 3a)"]},
+  {ch:5, q:"Assign IP addresses to the subnets of CSE department labs using a class C private IP block. Five labs: Lab1=11 PCs, Lab2=7 PCs, Lab3=44 PCs, Lab4=64 PCs, Lab5=3 PCs. List network IP, broadcast IP, first and last host IP of each lab.", tags:["(2014, 3b)"]},
+  {ch:5, q:"In distance vector routing, consider the five-node linear network (Fig. 1). Write routing table entries at routers B, C, D and E for router A for first 5 exchanges: (1) A is down initially, then A comes up; (2) All routers up, A goes down.", tags:["(2014, 4a)","(2016, 3a)"]},
+  {ch:5, q:"Draw the sink tree for router B of Fig. 2.", tags:["(2014, 4b)"]},
+  {ch:5, q:"Considering RIP, derive the routing table of each router (Destination, cost, next node) for the autonomous system in Fig. 3.", tags:["(2014, 4c)"]},
+  {ch:5, q:"Write commands to configure routers for (i) Static routing and (ii) RIP, given the network diagram with IPs already set.", tags:["(2015, 2b)"]},
+  {ch:5, q:"Using Dijkstra's algorithm, find the shortest path from source C to destination G. Draw and list all states of the graph.", tags:["(2015, 4a)"]},
+  {ch:5, q:"What will be the link state packets of all routers of the given network (Fig. 4.2)?", tags:["(2015, 4b)"]},
+  {ch:5, q:"Show values in the options fields of IP packet for Strict source route for the given network.", tags:["(2015, 5a)"]},
+  {ch:5, q:"(i) A packet arrived with M bit = 0. Is this the first, last, or middle fragment? (ii) A packet arrived with M bit = 1 and fragmentation offset = 0. Is this the first, last, or middle fragment?", tags:["(2015, 5b)","(2016, 3d)","(2018, 8b)"]},
+  {ch:5, q:"What do you mean by Netid and Hostid? How can we find the class of an address given in dotted decimal notation?", tags:["(2015, 6a)","(2017, 4a)"]},
+  {ch:5, q:"How many layers are considered in a router and why?", tags:["(2015, 6b)"]},
+  {ch:5, q:"What are the purposes of using IHL and type of service fields in IPv4 header?", tags:["(2015, 6c)","(2018, 8a)"]},
+  {ch:5, q:"What are the differences between IPv4 and IPv6?", tags:["(2015, 3c)","(2016, 7c)"]},
+  {ch:5, q:"Write down the differences between IPv4 and IPv6 address.", tags:["(2016, 7c)"]},
+  {ch:5, q:"An IP packet arrived with first 8 bits = 01000010. The receiver discards the packet. Why?", tags:["(2016, 3b)"]},
+  {ch:5, q:"An IP packet arrived with first hexadecimal digits 45000028800010002002.... How many hops can this packet travel before being dropped?", tags:["(2016, 3c)"]},
+  {ch:5, q:"A novice network engineer (NNE) is thinking to set subnet masks to three networks. What is the maximum number of hosts each network can handle? NetA: 255.255.255.240, NetB: 255.255.128.0, NetC: 255.230.0.0.", tags:["(2016, 4a)"]},
+  {ch:5, q:"Given Router1's routing table (Connected and Static entries), which port should be used for packets to: (a) 135.46.63.10 (b) 135.46.57.14 (c) 135.46.52.2 (d) 192.53.40.7 (e) 192.53.56.7?", tags:["(2016, 4b)"]},
+  {ch:5, q:"Differentiate between routing and forwarding. Why is link state protocol not used for interdomain routing or routing for the entire Internet?", tags:["(2017, 5a)"]},
+  {ch:5, q:"Use Dijkstra's shortest path algorithm to compute the shortest path from node x to all network nodes. Show algorithm working by computing a table.", tags:["(2017, 5b)"]},
+  {ch:5, q:"Consider sending a packet from a sending host to a receiving host over a fixed route. List the delay components in end-to-end delay. Which are constant and which are variable?", tags:["(2017, 5c)"]},
+  {ch:5, q:"How is the 16-bit IP checksum field calculated?", tags:["(2017, 5d)"]},
+  {ch:5, q:"What are the differences between IPv4 and IPv6?", tags:["(2016, 7c)","(2017, 7c)"]},
+  {ch:5, q:"What is classful and classless routing? Draw a flowchart to identify the class of an IPv4 address.", tags:["(2019 Odd, 5a)","(2021 Even, 5a)","(2023 Irr, 5a)","(2023 Even, 5a)"]},
+  {ch:5, q:"Define the term 'Address Space' for a protocol. Explain the available address space for class A, B and C IPv4 networks.", tags:["(2019 Odd, 5b)","(2023 Irr, 5b)"]},
+  {ch:5, q:"Assume that in classful routing the given IPv4 address is 158.223.1.108. Find the network and host part.", tags:["(2019 Odd, 5c)","(2023 Irr, 5c)"]},
+  {ch:5, q:"What is subnet mask? How is a mask used to identify network and host part of a given IPv4 address?", tags:["(2019 Odd, 6a)"]},
+  {ch:5, q:"Explain Optimality Principle.", tags:["(2019 Odd, 6b)","(2018, 5b)","(2020 Even, 6b)","(2021 Even, 6b)","(2022 Irr, 6c)","(2023 Irr, 6b)","(2023 Even, 6c)"]},
+  {ch:5, q:"A company is granted site address 201.70.64.0 (class C). The company needs six subnets. Design the subnets.", tags:["(2019 Odd, 6c)","(2020 Even, 8d)","(2021 Even, 5c)","(2022 Irr, 6a)","(2023 Irr, 8d)"]},
+  {ch:5, q:"We are going to establish a computer network with 6 subnets and each subnet will contain at least 30 PCs. Network ID is 192.168.2.0. Design the IP addressing.", tags:["(2018, 4a)"]},
+  {ch:5, q:"For the above scenario (Q4a), if we want to increase PCs to 100 per subnet and decrease subnets to 4, what IP addressing scheme works best?", tags:["(2018, 4b)"]},
+  {ch:5, q:"Differentiate between sub netting and super netting.", tags:["(2018, 4c)"]},
+  {ch:5, q:"Why is it necessary to have a routing table in a router or host? Find and write about errors in the following IPv4 addresses: (i) 111.56.066.87 (ii) 111.34.5.6.30 (iii) 75.45.257.14 (iv) 00001111.3.14.15.", tags:["(2019 Even, 5a)"]},
+  {ch:5, q:"Find the number of addresses in a range if the first address is 146.102.29.0 and the last is 146.102.32.245.", tags:["(2019 Even, 5b)"]},
+  {ch:5, q:"Discuss the problems associated with classful addressing for each five classes in IP address space.", tags:["(2019 Even, 5c)"]},
+  {ch:5, q:"One of the addresses in a block is 17.63.110.114/24. Find the number of addresses, the first address and the last address in the block.", tags:["(2019 Even, 6a)"]},
+  {ch:5, q:"Discuss packet forwarding based on destination address with classful addressing.", tags:["(2019 Even, 6b)"]},
+  {ch:5, q:"Make a routing table for router R1 using the configuration in Figure-1. Show the forwarding process if a packet arrives at R1 with destination address 201.4.22.35.", tags:["(2019 Even, 6c)"]},
+  {ch:5, q:"What do you know about the Flooding routing technique?", tags:["(2020 Odd, 6a)","(2023 Irr, 6a)","(2023 Even, 6c)"]},
+  {ch:5, q:"Distinguish between adaptive and non-adaptive routing algorithms.", tags:["(2018, 5a)","(2021 Even, 6a)","(2023 Even, 6d)"]},
+  {ch:5, q:"How does the distance vector routing algorithm work? Elaborate with an example.", tags:["(2018, 5c)","(2020 Odd, 6c)","(2021 Even, 6c)","(2023 Irr, 6c)","(2023 Even, 6c)"]},
+  {ch:5, q:"Discuss the count-to-infinity problem of distance vector routing.", tags:["(2020 Even, 7a)"]},
+  {ch:5, q:"What is VLSM? Why is it needed? Consider the network with one LAN requiring 150 addresses, two LANs requiring 100 addresses each, and two point-to-point WANs. Address space: 10.5.16.0/20. Find VLSM network addresses.", tags:["(2022 Even, 6b)","(2022 Even, 6c)","(2023 Even, 6b)"]},
+  {ch:5, q:"What are the key differences between distance vector routing and link state routing algorithms?", tags:["(2022 Even, 6a)"]},
+  {ch:5, q:"Assume that a company is granted the site address 103.99.177.0/24. The university needs six subnets. Design the subnets.", tags:["(2023 Even, 6a)"]},
+  {ch:5, q:"A company is granted site address 222.100.64.0 (class C). The company needs eight subnets. Design the subnets.", tags:["(2022 Even, 5c)"]},
+  {ch:5, q:"A company is granted site address 106.33.64.0 (class C). The company needs eight subnets. Design the subnets.", tags:["(2021 Odd, 7c)"]},
+  {ch:5, q:"A company is granted site address 199.10.64.0 (class C). The company needs six subnets. Design the subnets.", tags:["(2022 Irr, 6a)"]},
+  {ch:5, q:"What is address space? Assume a protocol uses N bits. What is the size of the address space if N = 8?", tags:["(2022 Even, 5a)","(2022 Irr, 5a)","(2021 Odd, 7a)","(2023 Irr, 8a)"]},
+  {ch:5, q:"Explain the difference between Class A, B, and C IP addresses in terms of network and host portions.", tags:["(2022 Even, 5b)"]},
+  {ch:5, q:"It is said that the range of first-byte address of class A is 0–127, class B is 128–191 and class C is 192–223. How is it defined?", tags:["(2022 Irr, 5b)"]},
+  {ch:5, q:"In the classful routing scheme, how many bits are defined as network parts and how many as host parts for classes A, B and C?", tags:["(2022 Irr, 5c)"]},
+  {ch:5, q:"The given IP address is 141.14.72.24 with subnet mask 255.255.255.192. Find the network address.", tags:["(2022 Irr, 5d)","(2020 Even, 8c)"]},
+  {ch:5, q:"Specify the basic job of a router.", tags:["(2022 Irr, 6b)"]},
+  {ch:5, q:"Define classless IP addressing with example.", tags:["(2017, 4b)"]},
+  {ch:5, q:"Suppose a host is given the 192.168.3.219/27 IP address. Indicate the network address, broadcast address and the total number of hosts available in the network.", tags:["(2017, 4c)"]},
+  {ch:5, q:"Find the class of the following addresses: (i) 158.223.1.108 (ii) 103.120.110.88.", tags:["(2023 Even, 5c)"]},
+  {ch:5, q:"The given IP address is 166.120.110.21 with subnet mask 255.255.255.192. Find the network address.", tags:["(2023 Even, 5d)"]},
+  {ch:5, q:"Discuss different techniques to manage and handle routing tables.", tags:["(2019 Even, 5a)"]},
+  {ch:5, q:"Distinguish between static and dynamic address mapping.", tags:["(2019 Even, 7a)"]},
+  {ch:5, q:"Show the position of ARP in the TCP/IP protocol suite. Describe each field in an ARP packet.", tags:["(2019 Even, 7b)"]},
+  {ch:5, q:"Describe about ICMP error reporting message.", tags:["(2019 Even, 7c)"]},
+  {ch:5, q:"What is the primary function of the ICMP protocol? Give an example situation where it would be used on the Internet.", tags:["(2017, 7d)"]},
+  {ch:5, q:"Explain the underlined parameters of the ICMP packet for 'ping www.ru.ac.bd': PING (68.168.78.100) 56(84)bytes; 64 bytes from (68.168.78.100): icmp_seq=0 ttl=48 time=85.4 ms.", tags:["(2014, 7a)"]},
+  {ch:5, q:"Explain how ICMP can calculate the roundtrip time between a source and a destination.", tags:["(2014, 7b)","(2016, 6b)"]},
+  {ch:5, q:"What do you mean by Netid and Hostid? How can we find the class of an address when given in dotted decimal notation?", tags:["(2015, 6a)","(2017, 4a)"]},
+  {ch:5, q:"What is meant by address space? How can we find the class of an IPv4 address? What is the default mask of class A, B and C networks?", tags:["(2021 Odd, 7a)","(2021 Odd, 7b)","(2022 Irr, 6a)","(2023 Irr, 8a)","(2023 Irr, 8b)"]},
+  {ch:5, q:"What is the mechanism of finding a network part of a given IP address? Assume IP address 141.14.72.24/18. Find the network address.", tags:["(2020 Even, 8c)","(2023 Irr, 8c)"]},
+  {ch:5, q:"What is meant by port address, logical address, and physical address? Distinguish between port address and IP address.", tags:["(2020 Odd, 5a)"]},
+
+  /* ── Chapter 6 ── */
+  {ch:6, q:"Suppose a TCP connection is transferring a file of 5000 bytes. The first byte is numbered 10001. What are the sequence numbers for each segment if data is sent in five segments, each carrying 1000 bytes?", tags:["(2014, 7c)"]},
+  {ch:6, q:"What will happen in a TCP connection when (i) a segment is lost and (ii) acknowledgment is lost?", tags:["(2014, 7d)"]},
+  {ch:6, q:"Explain the key functions of the Transport layer, including reliability, port addressing, and segmentation.", tags:["(2017, 6a)","(2019 Odd, 7a)","(2019 Even, 7a)","(2022 Even, 7a)","(2023 Irr, 7a)"]},
+  {ch:6, q:"What is sliding window protocol? Which protocol – Go-Back-N or Selective-Repeat – makes more efficient use of network bandwidth? Why?", tags:["(2017, 6b)","(2019 Odd, 7b)","(2019 Even, 7b)"]},
+  {ch:6, q:"Can a connection-oriented, reliable message transfer service be provided across a connectionless packet network? Explain.", tags:["(2017, 6c)","(2019 Odd, 7c)"]},
+  {ch:6, q:"Suppose Host A sends two TCP segments back to back to Host B. The first has sequence number 90; the second has sequence number 110. (i) How much data is in the first segment? (ii) If the first is lost but the second arrives, what is the acknowledgement number Host B sends?", tags:["(2017, 6d)"]},
+  {ch:6, q:"Can you explain the three-way handshake mechanism for establishing a connection in TCP?", tags:["(2018, 6a)","(2019 Even, 7d)","(2021 Even, 7a)","(2022 Irr, 7a)","(2023 Even, 7c)","(2023 Irr, 7a)"]},
+  {ch:6, q:"What is meant by connection-oriented and connectionless communication?", tags:["(2018, 6b)","(2021 Even, 7b)","(2022 Irr, 7b)"]},
+  {ch:6, q:"How is connection released in TCP? Why is the mechanism made so complex instead of just releasing the connection?", tags:["(2018, 6c)","(2021 Even, 7c)","(2022 Irr, 7c)","(2022 Even, 7c)","(2023 Even, 7c)"]},
+  {ch:6, q:"What is half-close in the termination of a TCP connection? Give an example. Explain how half-close works.", tags:["(2016, 6c)"]},
+  {ch:6, q:"What is meant by connection-oriented and connectionless communication? Explain situations when these protocols are useful.", tags:["(2023 Irr, 7b)"]},
+  {ch:6, q:"What is the difference between service offered by TCP and UDP? For each of the following determine whether to use TCP or UDP and explain: (i) File transfer (ii) Real-time streamed video (iii) Web browsing.", tags:["(2017, 8a)"]},
+  {ch:6, q:"What do you know about UDP? Situations when UDP is preferred over TCP?", tags:["(2022 Irr, 7b)","(2023 Even, 7b)"]},
+  {ch:6, q:"What are the key differences between TCP and UDP?", tags:["(2023 Even, 7b)"]},
+  {ch:6, q:"What are the key features of a connection-oriented protocol?", tags:["(2023 Even, 7a)"]},
+  {ch:6, q:"Modify the TCP protocol for releasing a connection to handle: Case-1: Final ACK TPDU is lost. Case-2: DR is lost. Case-3: Repeated DRs are lost.", tags:["(2016, 7b)"]},
+  {ch:6, q:"Is it possible that: (i) A machine with a single DNS name has multiple IP addresses? (ii) A machine has two DNS names in different top-level domains? (iii) Two different machines with different IP addresses have the same domain name? Justify.", tags:["(2016, 8a)"]},
+  {ch:6, q:"What do you understand by socket?", tags:["(2016, 7a)"]},
+  {ch:6, q:"What is the difference between end-to-end delay and packet jitter? What are the causes of packet jitter?", tags:["(2017, 7c)"]},
+  {ch:6, q:"Write the primitives for transport layer service.", tags:["(2020 Even, 7b)"]},
+  {ch:6, q:"Define quality of service with respect to the transport layer.", tags:["(2020 Odd, 3c)"]},
+
+  /* ── Chapter 7 ── */
+  {ch:7, q:"What is MIME? Why is it used?", tags:["(2014, 8a)"]},
+  {ch:7, q:"Can you explain the lossless and lossy compression mechanisms?", tags:["(2018, 7a)","(2019 Odd, 8a)"]},
+  {ch:7, q:"Explain how the run length encoding compression technique works.", tags:["(2018, 7b)"]},
+  {ch:7, q:"Differentiate between lossless and lossy data compression technique.", tags:["(2019 Odd, 8a)"]},
+  {ch:7, q:"Explain how the Differential Pulse Code Modulation (DPCM) compression technique works.", tags:["(2019 Odd, 8b)"]},
+  {ch:7, q:"Can you explain the dictionary-based encoding technique as a lossless compression technique?", tags:["(2023 Irr, 7c)"]},
+  {ch:7, q:"Which layer of the ISO-OSI reference model performs data encryption? Why is data encryption not possible in other layers?", tags:["(2020 Odd, 7b)"]},
+
+  /* ── Chapter 8 ── */
+  {ch:8, q:"Describe the working principle of SMTP protocol.", tags:["(2014, 8b)","(2017, 8b)"]},
+  {ch:8, q:"Describe about TELNET and Remote-Login.", tags:["(2014, 8c)"]},
+  {ch:8, q:"What is BOOTP? How does it work? Do a comparison between BOOTP and DHCP.", tags:["(2019 Odd, 8c)"]},
+  {ch:8, q:"Write down the default port numbers for the following protocols: DHCP, PING, SMTP, FTP.", tags:["(2019 Odd, 8d)"]},
+  {ch:8, q:"What is directory server? Explain its job.", tags:["(2018, 7c)"]},
+  {ch:8, q:"Elaborate the following terms: DHCP, ARP, DNS, SMTP.", tags:["(2018, 7d)"]},
+  {ch:8, q:"What are the advantages of using DHCP server?", tags:["(2015, 8d)"]},
+  {ch:8, q:"Explain with examples the Fully Qualified Domain Name (FQDN) and Partially Qualified Domain Name (PQDN).", tags:["(2015, 8a)"]},
+  {ch:8, q:"What are the zone and domain used in DNS?", tags:["(2015, 8b)"]},
+  {ch:8, q:"Why does FTP need two TCP connections? What do you mean by active mode and passive mode of FTP?", tags:["(2015, 8c)"]},
+  {ch:8, q:"In the divided DNS name space, what would happen if a host robot.ai.cs.yale.edu wants to know the IP address of pc24.cs.keio.ac.jp?", tags:["(2016, 8b)"]},
+  {ch:8, q:"Consider an http client retrieving a WWW document at a given URL. The IP address of the http server is initially unknown. What transport and application layer protocols (besides http) are needed?", tags:["(2017, 7b)"]},
+  {ch:8, q:"What are the different request types available in HTTP? Explain.", tags:["(2019 Even, 8a)"]},
+  {ch:8, q:"Describe briefly about the Architecture of WWW.", tags:["(2019 Even, 8b)"]},
+  {ch:8, q:"Explain the message using SMTP.", tags:["(2019 Even, 8c)"]},
+  {ch:8, q:"Discuss the importance of DNS in internet functionality and describe the potential impact of DNS failures.", tags:["(2022 Even, 8a)"]},
+  {ch:8, q:"Describe the role of SMTP, IMAP, and POP3 in electronic mail systems.", tags:["(2022 Even, 8b)"]},
+  {ch:8, q:"Explain the difference between HTTP and HTTPS.", tags:["(2022 Even, 8c)"]},
+  {ch:8, q:"Given a scenario where a user receives a '404 Not Found' error, identify possible reasons and steps to troubleshoot it.", tags:["(2022 Even, 8d)"]},
+  {ch:8, q:"What is the purpose of using ARP and RARP protocols?", tags:["(2021 Even, 8a)","(2022 Irr, 8a)","(2023 Even, 8a)"]},
+  {ch:8, q:"Discuss different fields of the ARP packet / Draw the ARP protocol packet format.", tags:["(2021 Even, 8b)","(2022 Irr, 8b)","(2023 Even, 8b)"]},
+  {ch:8, q:"Write down four different cases in which ARP protocols can be used.", tags:["(2021 Even, 8c)","(2022 Irr, 8c)","(2023 Even, 8c)"]},
+  {ch:8, q:"A host (192.168.10.20, MAC A2:B2:C2:D2:E2:F2) wants to send a packet to another host (172.16.10.1, MAC A3:B3:C3:D3:E3:F3 — unknown). Both on same Ethernet. Show ARP request and reply packets encapsulated in Ethernet frames.", tags:["(2015, 5c)","(2018, 8c)"]},
+  {ch:8, q:"A host (130.23.43.20, MAC B2:34:55:10:22:10) wants to send to another host (130.23.43.25, MAC A4:6E:F4:59:83:AB — unknown). Show ARP request and reply packets encapsulated in Ethernet frames.", tags:["(2014, 5c)"]},
+  {ch:8, q:"What is VLAN? What are advantages and disadvantages of creating VLAN? How can you configure which VLAN a port belongs to?", tags:["(2020 Odd, 5b)","(2023 Irr, 4c)"]},
+  {ch:8, q:"Distinguish between wireless router and Wi-Fi access point; Switch and hub; Circuit switching and packet switching.", tags:["(2020 Odd, 7a)"]},
+  {ch:8, q:"Draw and explain a conceptual network diagram for a university network with administrative, academic, residence buildings, connected via optical fiber, with web/mail/DNS/database/application servers, two ISPs.", tags:["(2020 Odd, 8)"]},
+
+  /* ── Chapter 9 ── */
+  {ch:9, q:"What is meant by firewall? What are the types of firewalls?", tags:["(2014, 8d)"]},
+  {ch:9, q:"Describe the working principle of asymmetric key cryptography.", tags:["(2016, 8c)"]},
+  {ch:9, q:"What do you know about RSA algorithm?", tags:["(2016, 8d)"]},
+  {ch:9, q:"Briefly discuss the following cryptography terms: (i) Secret key (ii) Public key (iii) Digital signature (iv) Hash function.", tags:["(2017, 8c)"]},
+  {ch:9, q:"Explain how a digital signature can be generated and verified in a secure communication scenario.", tags:["(2017, 8d)"]},
+  {ch:9, q:"Distinguish between symmetric and asymmetric key cryptography.", tags:["(2018, 8d)","(2020 Even, 8a)","(2020 Odd, 8a)","(2021 Even, 8d)","(2022 Irr, 8d)","(2023 Even, 8d)"]},
+  {ch:9, q:"Explain why digital signatures are used in network security and how they work.", tags:["(2019 Odd, 8d)","(2023 Irr, 8d)"]},
+  {ch:9, q:"What is VPN? Explain TLS and IPsec.", tags:["(2019 Even, 8d)"]},
+  {ch:9, q:"What are the security threats in a computer network? Discuss major network security protocols.", tags:["(2020 Even, 8b)","(2021 Even, 8d)","(2022 Even, 8a)"]},
+  {ch:9, q:"How does public key cryptography ensure confidentiality and authentication?", tags:["(2020 Odd, 8b)","(2021 Odd, 8b)"]},
+  {ch:9, q:"What do you know about WPA2, WPA3 and IEEE 802.11i?", tags:["(2020 Odd, 8c)","(2021 Odd, 8c)"]},
+  {ch:9, q:"What is SSL/TLS? How does SSL/TLS secure web communications?", tags:["(2020 Odd, 8d)","(2021 Odd, 8d)"]},
+  {ch:9, q:"What do you understand by network security? Discuss the major security requirements of a computer network.", tags:["(2020 Even, 8b)","(2021 Even, 8d)"]},
+  {ch:9, q:"What is a denial of service (DoS) attack? How can a DDoS attack be mitigated?", tags:["(2022 Even, 8d)","(2023 Even, 8d)"]},
+  {ch:9, q:"What are the types of network attacks? Briefly explain each.", tags:["(2022 Irr, 8a)","(2023 Irr, 8d)"]},
+];
+
+/* ─── State ───────────────────────────────────────────────── */
+let activeYear = null;
+let collapsed  = {};
+let searchQ    = "";
+
+/* ─── Build sidebar nav ───────────────────────────────────── */
+function buildSidebarNav() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = CHAPTERS.map(ch => {
+    const count = QS.filter(q => q.ch === ch.id).length;
+    return `<div class="nav-chapter ${ch.cls}" data-ch="${ch.id}" onclick="scrollToChapter(${ch.id})">
+      <div class="nav-badge">${ch.num}</div>
+      <div class="nav-name">${ch.short}</div>
+      <div class="nav-count">${count}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── Build year chips ────────────────────────────────────── */
+function buildYearChips() {
+  const strip = document.getElementById('yearStrip');
+  strip.innerHTML = `<span class="year-label">Year:</span>
+    <span class="chip active" data-year="" onclick="setYear(null)">All</span>` +
+    YEARS.map(y => `<span class="chip" data-year="${y}" onclick="setYear('${y}')">${y}</span>`).join('');
+}
+
+/* ─── Year filter ─────────────────────────────────────────── */
+function setYear(y) {
+  activeYear = (activeYear === y) ? null : y;
+  document.querySelectorAll('.chip').forEach(c => {
+    const cy = c.dataset.year;
+    if (activeYear === null) c.classList.toggle('active', cy === '');
+    else c.classList.toggle('active', cy === activeYear);
+  });
+  render();
+}
+
+/* ─── Highlight search matches ────────────────────────────── */
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+/* ─── Main render ─────────────────────────────────────────── */
+function render() {
+  searchQ = document.getElementById('searchInput').value.toLowerCase().trim();
+  const content = document.getElementById('content');
+
+  const clearBtn = document.getElementById('clearBtn');
+  clearBtn.classList.toggle('show', searchQ.length > 0);
+
+  let html = '';
+  let totalShown = 0;
+
+  CHAPTERS.forEach(ch => {
+    let qs = QS.filter(q => q.ch === ch.id);
+    if (activeYear) qs = qs.filter(q => q.tags.some(t => t.includes(activeYear)));
+    if (searchQ)    qs = qs.filter(q => q.q.toLowerCase().includes(searchQ));
+    if (qs.length === 0) return;
+    totalShown += qs.length;
+
+    const open = !collapsed[ch.id];
+    const chapterCount = QS.filter(q => q.ch === ch.id).length;
+
+    html += `<div class="chapter ${ch.cls}" id="ch-block-${ch.id}">
+      <div class="ch-header" onclick="toggle(${ch.id})">
+        <div class="ch-badge">${ch.num}</div>
+        <div class="ch-info">
+          <div class="ch-title">${ch.label}</div>
+          <div class="ch-subtitle">Chapter ${ch.id}</div>
+        </div>
+        <div class="ch-right">
+          <div class="ch-pill">${qs.length}${qs.length !== chapterCount ? ' / ' + chapterCount : ''} Q</div>
+          <div class="ch-toggle-icon ${open ? 'open' : ''}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+      ${open ? `<div class="q-list">${qs.map((q, i) => `
+        <div class="q-item">
+          <div class="q-num">${String(i+1).padStart(2,'0')}</div>
+          <div class="q-body">
+            <div class="q-text">${highlight(q.q, searchQ)}</div>
+            <div class="q-tags">${q.tags.map(t => `<span class="tag${activeYear && t.includes(activeYear) ? ' highlight' : ''}">${t}</span>`).join('')}</div>
+          </div>
+        </div>`).join('')}</div>` : ''}
+    </div>`;
+  });
+
+  content.innerHTML = html || `
+    <div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">No questions found</div>
+      <div class="empty-desc">Try a different search term or year filter.</div>
+    </div>`;
+
+  const pct = totalShown / QS.length * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${totalShown} / ${QS.length} questions`;
+  document.getElementById('sb-shown').textContent = totalShown;
+}
+
+/* ─── Toggle chapter ──────────────────────────────────────── */
+function toggle(id) {
+  collapsed[id] = !collapsed[id];
+  render();
+}
+
+/* ─── Expand / Collapse all ───────────────────────────────── */
+document.getElementById('expandAll').addEventListener('click', () => {
+  CHAPTERS.forEach(ch => { collapsed[ch.id] = false; });
+  render();
+});
+
+document.getElementById('collapseAll').addEventListener('click', () => {
+  CHAPTERS.forEach(ch => { collapsed[ch.id] = true; });
+  render();
+});
+
+/* ─── Search ──────────────────────────────────────────────── */
+document.getElementById('searchInput').addEventListener('input', render);
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  render();
+  document.getElementById('searchInput').focus();
+});
+
+/* ─── Scroll to chapter ───────────────────────────────────── */
+function scrollToChapter(id) {
+  collapsed[id] = false;
+  render();
+  setTimeout(() => {
+    const el = document.getElementById('ch-block-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+  if (window.innerWidth <= 900) closeSidebar();
+}
+
+/* ─── Mobile sidebar ──────────────────────────────────────── */
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebarOverlay');
+
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+});
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+}
+
+overlay.addEventListener('click', closeSidebar);
+
+/* ─── Init ────────────────────────────────────────────────── */
+buildSidebarNav();
+buildYearChips();
+render();
+</script>
+</body>
+</html>
